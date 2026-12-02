@@ -12,7 +12,7 @@ window.ACCESO_CONFIG = {
        registros se guardan solo en esta computadora (localStorage).
      - Si se completa, los perfiles se guardan en la Google Sheet y se
        comparten entre todas las Chromebooks. */
-  APPS_SCRIPT_URL: '',
+  APPS_SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbxRW-qDqINfaxPrPPnisFB9P7OS1PGKGiQB-yZAWDcgz_Nj6yhC0Uku3bz7X6obxFpiMA/exec',
 
   /* Página a la que se entra después del login (puede cambiarse luego
      desde el panel administrador; en modo Sheet, el valor del panel
