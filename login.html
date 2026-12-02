@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🌟 Aprendo el Alfabeto · ¡Entrá a jugar!</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@600;700;800;900&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="acceso/css/login.css">
+</head>
+
+<body>
+
+  <!-- Fondo decorativo -->
+  <div class="fondo" aria-hidden="true">
+    <div class="burbuja"></div>
+    <div class="burbuja"></div>
+    <div class="burbuja"></div>
+    <div class="burbuja"></div>
+    <span class="dibujito" style="top:5%;left:42%;animation-delay:0s">🪐</span>
+    <span class="dibujito" style="top:70%;left:4%;animation-delay:.8s">📚</span>
+    <span class="dibujito" style="top:84%;left:38%;animation-delay:1.6s">✏️</span>
+    <span class="dibujito" style="top:3%;right:3%;animation-delay:2.4s">🚀</span>
+    <span class="dibujito" style="top:8%;left:3%;animation-delay:1.2s">⭐</span>
+    <span class="dibujito" style="bottom:4%;right:44%;animation-delay:2s">🐰</span>
+    <span class="dibujito" style="top:42%;left:2%;animation-delay:.4s">🖍️</span>
+    <span class="dibujito" style="bottom:6%;right:2%;animation-delay:3s">🌈</span>
+  </div>
+
+  <main class="pantalla">
+
+    <!-- Columna izquierda: mascota y título -->
+    <section class="lado-bienvenida">
+      <div class="globo-mascota" id="globo">¡Hola! Escribí tu código secreto 🤫</div>
+      <div><span class="mascota" id="mascota">🦉</span></div>
+      <h1 class="titulo">Aprendo el Alfabeto</h1>
+      <p class="subtitulo">¡Entrá a tu espacio y a jugar! 🎉</p>
+      <div class="tira-arcoiris"><span></span></div>
+    </section>
+
+    <!-- Columna derecha: código + teclado -->
+    <section class="tarjeta-codigo" id="tarjeta" aria-label="Ingreso con código">
+      <h2 class="pregunta">🔑 ¿Cuál es tu código?</h2>
+
+      <div class="casilleros" id="casilleros" aria-live="polite"></div>
+
+      <div class="teclado" id="teclado" role="group" aria-label="Teclado"></div>
+
+      <div class="acciones">
+        <button class="boton-grande btn-borrar" id="btnBorrar" type="button" aria-label="Borrar">
+          <span class="icono">⬅️</span> Borrar
+        </button>
+        <button class="boton-grande btn-entrar" id="btnEntrar" type="button" disabled>
+          <span class="icono">✅</span> ¡Entrar!
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Acceso docente -->
+  <button class="btn-docente" id="btnDocente" type="button">🔒 Docente</button>
+  <div class="marca-modo" id="marcaModo"></div>
+
+  <div class="velo" id="veloDocente" hidden>
+    <form class="ventana" id="formDocente" autocomplete="off">
+      <h2>🔒 Acceso docente</h2>
+      <p>Ingresá la contraseña de administración</p>
+      <input type="password" id="claveDocente" placeholder="Contraseña" aria-label="Contraseña">
+      <div class="msj-error" id="errorDocente"></div>
+      <div class="fila-botones">
+        <button type="button" class="btn-chico gris" id="btnCancelarDocente">Cancelar</button>
+        <button type="submit" class="btn-chico" id="btnOkDocente">Entrar</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Pantalla de bienvenida -->
+  <section class="bienvenida" id="bienvenida" hidden>
+    <div class="avatar-grande" id="avatarGrande">⭐</div>
+    <h2 class="hola" id="hola">¡Hola!</h2>
+    <p class="hola-sub">¡Qué lindo verte! ¿Vamos a aprender jugando?</p>
+    <div class="acciones-bienvenida">
+      <button class="boton-grande btn-no-soy" id="btnNoSoy" type="button">🙈 No soy yo</button>
+      <button class="boton-grande btn-jugar" id="btnJugar" type="button"><span class="icono">🚀</span> ¡A jugar!</button>
+    </div>
+    <p class="aviso-offline" id="avisoOffline" hidden>📶 Sin internet: tu ingreso se anotará cuando vuelva la conexión.</p>
+  </section>
+
+  <script src="acceso/js/config.js"></script>
+  <script src="acceso/js/datos.js"></script>
+  <script src="acceso/js/login.js"></script>
+</body>
+
+</html>

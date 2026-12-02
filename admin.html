@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🔒 Panel docente · Aprendo el Alfabeto</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@600;700;800;900&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="acceso/css/admin.css">
+  <script src="acceso/js/config.js"></script>
+  <script src="acceso/js/datos.js"></script>
+  <script>
+    // Sin sesión de administrador → vuelve al login
+    if (!Datos.adminSesion()) location.replace('login.html');
+  </script>
+</head>
+
+<body>
+  <div class="contenedor">
+
+    <header class="encabezado">
+      <h1>🦉 Panel docente <span class="modo" id="modo"></span></h1>
+      <div class="botones">
+        <a class="btn claro" href="login.html" style="text-decoration:none">👀 Ver login</a>
+        <button class="btn claro" id="btnSalirAdmin" type="button">🚪 Cerrar panel</button>
+      </div>
+    </header>
+
+    <nav class="pestanas" role="tablist">
+      <button class="pestana activa" data-seccion="alumnos" role="tab">👧 Alumnos</button>
+      <button class="pestana" data-seccion="registro" role="tab">📋 Registro</button>
+      <button class="pestana" data-seccion="config" role="tab">⚙️ Configuración</button>
+    </nav>
+
+    <main class="panel">
+
+      <!-- ============ ALUMNOS ============ -->
+      <section class="seccion" id="sec-alumnos">
+        <div class="barra">
+          <button class="btn verde" id="btnNuevo" type="button">➕ Nuevo alumno</button>
+          <input class="buscador" id="buscarAlumno" type="search" placeholder="🔍 Buscar por nombre, código o grupo">
+          <span class="contador" id="contadorAlumnos"></span>
+          <span class="espacio"></span>
+          <button class="btn gris" id="btnImprimir" type="button">🖨️ Tarjetitas con códigos</button>
+          <button class="btn" id="btnRecargarAlumnos" type="button">🔄 Actualizar</button>
+        </div>
+        <div class="tabla-envoltura">
+          <table>
+            <thead>
+              <tr>
+                <th></th>
+                <th>Nombre</th>
+                <th>Código</th>
+                <th>Grupo</th>
+                <th>Estado</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="tablaAlumnos"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ============ REGISTRO ============ -->
+      <section class="seccion" id="sec-registro" hidden>
+        <div class="barra">
+          <input class="buscador" id="buscarRegistro" type="search" placeholder="🔍 Filtrar por alumno, evento o actividad">
+          <span class="contador" id="contadorRegistro"></span>
+          <span class="espacio"></span>
+          <button class="btn" id="btnRecargarRegistro" type="button">🔄 Actualizar</button>
+        </div>
+        <p class="contador" id="notaRegistro" style="margin-bottom:10px"></p>
+        <div class="tabla-envoltura">
+          <table>
+            <thead>
+              <tr>
+                <th>Fecha y hora</th>
+                <th>Alumno</th>
+                <th>Código</th>
+                <th>Evento</th>
+                <th>Detalle</th>
+              </tr>
+            </thead>
+            <tbody id="tablaRegistro"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ============ CONFIGURACIÓN ============ -->
+      <section class="seccion" id="sec-config" hidden>
+        <div class="grilla-config">
+
+          <div class="caja">
+            <h3>🧭 Página después del login</h3>
+            <p class="ayuda">A dónde va el alumno al tocar “¡A jugar!”. Puede ser una página de la plataforma
+              (<code>index.html</code>) o una dirección completa (<code>https://…</code>).</p>
+            <div class="campo">
+              <label for="urlPlataforma">URL de la plataforma</label>
+              <div class="con-boton">
+                <input type="text" id="urlPlataforma" placeholder="index.html">
+                <button class="btn verde" id="btnGuardarUrl" type="button">Guardar</button>
+              </div>
+              <span class="nota" id="notaUrl"></span>
+            </div>
+          </div>
+
+          <div class="caja">
+            <h3>☁️ Conexión con Google Sheet</h3>
+            <p class="ayuda" id="ayudaConexion"></p>
+            <div class="campo">
+              <label for="urlApi">URL del Apps Script solo para esta compu (opcional)</label>
+              <div class="con-boton">
+                <input type="url" id="urlApi" placeholder="https://script.google.com/macros/s/…/exec">
+                <button class="btn" id="btnGuardarApi" type="button">Guardar</button>
+              </div>
+              <span class="nota">Para que valga en todas las Chromebooks, ponela en <code>acceso/js/config.js</code>.</span>
+            </div>
+            <button class="btn gris" id="btnProbar" type="button">📡 Probar conexión</button>
+          </div>
+
+          <div class="caja" id="cajaClave">
+            <h3>🔑 Contraseña del panel</h3>
+            <p class="ayuda" id="ayudaClave"></p>
+            <div id="formClave">
+              <div class="campo"><label for="claveActual">Contraseña actual</label><input type="password" id="claveActual"></div>
+              <div class="campo"><label for="claveNueva">Nueva contraseña (mínimo 6)</label><input type="password" id="claveNueva"></div>
+              <button class="btn naranja" id="btnCambiarClave" type="button">Cambiar contraseña</button>
+            </div>
+          </div>
+
+          <div class="caja" id="cajaDemo">
+            <h3>🧪 Datos de demostración</h3>
+            <p class="ayuda">Solo en modo demo: carga 4 alumnos de ejemplo para probar, o borra todo lo guardado en esta computadora.</p>
+            <div class="barra" style="margin:0">
+              <button class="btn" id="btnEjemplo" type="button">Cargar alumnos de ejemplo</button>
+              <button class="btn rojo" id="btnBorrarTodo" type="button">Borrar datos locales</button>
+            </div>
+          </div>
+
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Ventana: alta / edición de alumno -->
+  <div class="velo" id="veloAlumno" hidden>
+    <form class="ventana" id="formAlumno" autocomplete="off">
+      <h2 id="tituloForm">➕ Nuevo alumno</h2>
+      <div class="campo">
+        <label for="fNombre">Nombre y apellido</label>
+        <input type="text" id="fNombre" maxlength="60" required>
+      </div>
+      <div class="campo">
+        <label for="fCodigo">Código personal (letras y números)</label>
+        <div class="con-boton">
+          <input type="text" id="fCodigo" class="campo-codigo" required>
+          <button class="btn naranja" id="btnGenerar" type="button" title="Generar un código">🎲 Generar</button>
+        </div>
+        <span class="nota" id="notaCodigo"></span>
+      </div>
+      <div class="campo">
+        <label for="fGrupo">Grupo / grado (opcional)</label>
+        <input type="text" id="fGrupo" maxlength="20" placeholder="Ej.: 1º A">
+      </div>
+      <div class="campo">
+        <label>Avatar</label>
+        <div class="avatares" id="avatares"></div>
+      </div>
+      <label class="check"><input type="checkbox" id="fActivo" checked> Puede ingresar (activo)</label>
+      <p class="msj-error" id="errorAlumno"></p>
+      <div class="pie">
+        <button class="btn gris" type="button" id="btnCancelarAlumno">Cancelar</button>
+        <button class="btn verde" type="submit" id="btnGuardarAlumno">💾 Guardar</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Ventana: confirmar -->
+  <div class="velo" id="veloConfirmar" hidden>
+    <div class="ventana chica">
+      <h2 id="confirmarTitulo">¿Seguro?</h2>
+      <p id="confirmarTexto" style="font-weight:700;color:#4b5563;margin-bottom:14px"></p>
+      <div class="pie">
+        <button class="btn gris" type="button" id="btnConfirmarNo">Cancelar</button>
+        <button class="btn rojo" type="button" id="btnConfirmarSi">Sí, eliminar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="acceso/js/admin.js"></script>
+</body>
+
+</html>

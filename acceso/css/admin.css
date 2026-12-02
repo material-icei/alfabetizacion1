@@ -1,0 +1,195 @@
+/* ==========================================================================
+   PANEL DEL ADMINISTRADOR (docente) — misma paleta de la plataforma
+   ========================================================================== */
+
+:root {
+  --violeta: #6C63FF;
+  --violeta-osc: #3d0066;
+  --lila: #ede9fe;
+  --borde: #e9d5ff;
+  --rosa: #FF6B9D;
+  --verde: #10b981;
+  --rojo: #f43f5e;
+  --amarillo: #FFE66D;
+  --gris: #6b7280;
+  --sombra: 0 8px 32px rgba(0, 0, 0, 0.12);
+  --rebote: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+  background-attachment: fixed;
+  min-height: 100vh;
+  color: #1f2937;
+  padding: 16px 22px 30px;
+}
+
+.contenedor { max-width: 1280px; margin: 0 auto; }
+
+/* ── Encabezado ── */
+.encabezado {
+  display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+  color: white; margin-bottom: 12px;
+}
+.encabezado h1 {
+  font-family: 'Fredoka One', cursive; font-size: 1.9rem;
+  text-shadow: 3px 3px 0 rgba(0, 0, 0, 0.2);
+}
+.encabezado .modo {
+  display: inline-block; margin-left: 10px; vertical-align: middle;
+  font-family: 'Nunito', sans-serif; font-size: 0.8rem; font-weight: 800;
+  background: rgba(255, 255, 255, 0.22); border: 2px solid rgba(255, 255, 255, 0.5);
+  padding: 3px 12px; border-radius: 20px; text-shadow: none;
+}
+.encabezado .botones { display: flex; gap: 8px; }
+
+/* ── Pestañas ── */
+.pestanas { display: flex; gap: 8px; margin-bottom: -4px; position: relative; z-index: 2; }
+.pestana {
+  font-family: 'Fredoka One', cursive; font-size: 1.05rem;
+  padding: 10px 22px 14px; border: none; cursor: pointer;
+  border-radius: 18px 18px 0 0;
+  background: rgba(255, 255, 255, 0.35); color: white;
+  transition: background 0.2s;
+}
+.pestana:hover { background: rgba(255, 255, 255, 0.55); }
+.pestana.activa { background: white; color: var(--violeta-osc); }
+
+.panel {
+  background: white; border-radius: 0 22px 22px 22px;
+  box-shadow: var(--sombra);
+  padding: 20px 22px;
+  min-height: 60vh;
+}
+.seccion[hidden] { display: none; }
+
+/* ── Barra de herramientas ── */
+.barra { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 14px; }
+.barra .espacio { flex: 1; }
+.buscador {
+  font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 0.95rem;
+  padding: 9px 14px; border: 3px solid var(--borde); border-radius: 14px; outline: none; min-width: 230px;
+}
+.buscador:focus { border-color: var(--violeta); }
+.contador { font-weight: 800; color: var(--gris); font-size: 0.9rem; }
+
+/* ── Botones ── */
+.btn {
+  font-family: 'Fredoka One', cursive; font-size: 0.98rem; letter-spacing: 0.2px;
+  padding: 9px 18px; border-radius: 30px; border: none; cursor: pointer; color: white;
+  background: linear-gradient(135deg, #6C63FF, #9D4EDD);
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.14);
+  transition: transform 0.2s var(--rebote), filter 0.2s;
+  white-space: nowrap;
+}
+.btn:hover:not(:disabled) { transform: translateY(-2px); filter: brightness(1.06); }
+.btn:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 rgba(0, 0, 0, 0.14); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn.verde { background: linear-gradient(135deg, #10b981, #059669); }
+.btn.rojo { background: linear-gradient(135deg, #f43f5e, #be123c); }
+.btn.naranja { background: linear-gradient(135deg, #F59E0B, #D97706); }
+.btn.claro { background: rgba(255, 255, 255, 0.25); border: 2px solid rgba(255, 255, 255, 0.6); box-shadow: none; }
+.btn.gris { background: #e5e7eb; color: #374151; }
+.btn-icono {
+  border: none; background: var(--lila); cursor: pointer; border-radius: 10px;
+  width: 36px; height: 36px; font-size: 1.05rem;
+  transition: transform 0.2s var(--rebote), background 0.2s;
+}
+.btn-icono:hover { transform: scale(1.12); background: #ddd6fe; }
+.btn-icono.borrar:hover { background: #ffe4e6; }
+
+/* ── Tablas ── */
+.tabla-envoltura { overflow-x: auto; border: 3px solid var(--lila); border-radius: 16px; }
+table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+thead th {
+  background: #faf5ff; color: var(--violeta-osc); text-align: left;
+  font-family: 'Fredoka One', cursive; font-weight: normal; font-size: 0.95rem;
+  padding: 10px 12px; border-bottom: 3px solid var(--lila); position: sticky; top: 0;
+}
+tbody td { padding: 8px 12px; border-bottom: 1px solid #f3e8ff; vertical-align: middle; }
+tbody tr:hover { background: #fdfaff; }
+tbody tr.inactivo { color: #9ca3af; }
+.col-avatar { font-size: 1.6rem; width: 56px; text-align: center; }
+.col-acciones { width: 96px; white-space: nowrap; }
+.codigo-chip {
+  font-family: 'Fredoka One', cursive; letter-spacing: 2px; font-size: 1.05rem;
+  background: var(--lila); color: var(--violeta); padding: 3px 10px; border-radius: 10px;
+}
+.estado { font-weight: 800; font-size: 0.82rem; padding: 3px 10px; border-radius: 12px; }
+.estado.si { background: #d1fae5; color: #047857; }
+.estado.no { background: #f3f4f6; color: #6b7280; }
+.evento { font-weight: 800; font-size: 0.82rem; padding: 2px 10px; border-radius: 12px; }
+.evento.ingreso { background: #d1fae5; color: #047857; }
+.evento.salida { background: #ffe4e6; color: #be123c; }
+.evento.actividad { background: #dbeafe; color: #1d4ed8; }
+
+.vacio { text-align: center; padding: 40px 10px; color: var(--gris); font-weight: 700; }
+.vacio .grande { font-size: 3rem; display: block; margin-bottom: 6px; }
+
+/* ── Configuración ── */
+.grilla-config { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 16px; }
+.caja {
+  border: 3px solid var(--lila); border-radius: 18px; padding: 16px 18px;
+}
+.caja h3 { font-family: 'Fredoka One', cursive; color: var(--violeta-osc); font-weight: normal; font-size: 1.15rem; margin-bottom: 4px; }
+.caja p.ayuda { color: var(--gris); font-size: 0.86rem; font-weight: 700; margin-bottom: 10px; line-height: 1.35; }
+.caja code { background: #f3f4f6; padding: 1px 6px; border-radius: 6px; font-size: 0.85em; word-break: break-all; }
+
+/* ── Formularios ── */
+.campo { display: flex; flex-direction: column; gap: 4px; margin-bottom: 12px; }
+.campo label { font-weight: 800; color: var(--violeta-osc); font-size: 0.9rem; }
+.campo input[type=text], .campo input[type=password], .campo input[type=url] {
+  font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 1rem;
+  padding: 10px 14px; border: 3px solid var(--borde); border-radius: 14px; outline: none; width: 100%;
+}
+.campo input:focus { border-color: var(--violeta); }
+.campo .con-boton { display: flex; gap: 8px; }
+.campo .con-boton input { flex: 1; }
+.campo-codigo { text-transform: uppercase; letter-spacing: 3px; font-family: 'Fredoka One', cursive !important; }
+.campo .nota { font-size: 0.8rem; color: var(--gris); font-weight: 700; }
+.check { display: flex; align-items: center; gap: 8px; font-weight: 800; color: var(--violeta-osc); cursor: pointer; }
+.check input { width: 20px; height: 20px; accent-color: var(--violeta); }
+
+.avatares { display: grid; grid-template-columns: repeat(10, 1fr); gap: 6px; }
+.avatar-op {
+  font-size: 1.5rem; height: 42px; border-radius: 12px; border: 3px solid transparent;
+  background: #faf5ff; cursor: pointer; transition: transform 0.15s var(--rebote);
+}
+.avatar-op:hover { transform: scale(1.12); }
+.avatar-op.elegido { border-color: var(--violeta); background: var(--lila); }
+
+/* ── Ventanas ── */
+.velo {
+  position: fixed; inset: 0; z-index: 50; background: rgba(40, 10, 70, 0.55);
+  display: flex; align-items: center; justify-content: center; padding: 16px;
+  animation: fundido 0.2s;
+}
+.velo[hidden] { display: none; }
+@keyframes fundido { from { opacity: 0; } to { opacity: 1; } }
+.ventana {
+  background: white; border-radius: 24px; padding: 22px 26px; width: min(560px, 100%);
+  max-height: 96vh; overflow-y: auto;
+  border: 5px solid #c4b5fd; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+  animation: aparecer 0.35s var(--rebote);
+}
+.ventana.chica { width: min(420px, 100%); text-align: center; }
+@keyframes aparecer { from { transform: scale(0.88); opacity: 0; } to { transform: none; opacity: 1; } }
+.ventana h2 { font-family: 'Fredoka One', cursive; font-weight: normal; color: var(--violeta-osc); font-size: 1.45rem; margin-bottom: 12px; }
+.ventana .pie { display: flex; justify-content: flex-end; gap: 10px; margin-top: 8px; }
+.ventana.chica .pie { justify-content: center; }
+.msj-error { color: #be123c; font-weight: 800; font-size: 0.9rem; min-height: 1.2em; }
+
+/* ── Avisos flotantes ── */
+.aviso {
+  position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 80;
+  background: #1f2937; color: white; font-weight: 800; padding: 12px 22px; border-radius: 30px;
+  box-shadow: var(--sombra); animation: subir 0.35s var(--rebote);
+}
+.aviso.ok { background: #059669; }
+.aviso.mal { background: #be123c; }
+@keyframes subir { from { transform: translate(-50%, 30px); opacity: 0; } to { transform: translate(-50%, 0); opacity: 1; } }
+
+.cargando { opacity: 0.55; pointer-events: none; }
